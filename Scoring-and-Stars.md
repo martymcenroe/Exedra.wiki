@@ -56,7 +56,7 @@ rules. A solution that cannot survive replay is a bug in the model, not a score.
 
 This is also why the engine's arithmetic is kept linear. The battery's
 efficiency convention, described in [The Engine](The-Engine), exists in the form
-it does so that an exact solver can certify an answer at all.
+it does so that an exact solver can certify an answer.
 
 ## Replay is contractual
 
