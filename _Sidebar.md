@@ -1,0 +1,24 @@
+**Exedra**
+
+[Home](Home)
+
+*Why*
+- [Goals](Goals)
+- [The Venue](The-Venue)
+- [Where This Is Going](Where-This-Is-Going)
+
+*How it is built*
+- [Architecture](Architecture)
+- [The Competitor Contract](The-Competitor-Contract)
+- [The Engine](The-Engine)
+
+*What you write*
+- [The Scenario Pack](The-Scenario-Pack)
+- [Scoring and Stars](Scoring-and-Stars)
+
+*Boundaries*
+- [What Exedra Withholds](What-Exedra-Withholds)
+- [Hydration](Hydration)
+
+---
+[Play at Palaestra](https://palaestra.thrivetech.ai)
