@@ -4,8 +4,7 @@ A scenario is one JSON file the platform loads. You do not write code, and you
 do not need this repository's toolchain to author one. A text editor and public
 data are enough.
 
-The normative definition is `schema/scenario-pack.v0.schema.json`. This page
-explains it.
+The normative definition is `schema/scenario-pack.v0.schema.json`.
 
 ## Required fields
 
@@ -15,7 +14,7 @@ step_minutes  turns  start_hour_local
 site  grid  events  scoring
 ```
 
-Optional and worth knowing: `provenance`, `coach_md`, `difficulty_rank`,
+Optional: `provenance`, `coach_md`, `difficulty_rank`,
 `requires_concepts`.
 
 ## The day's clock
@@ -68,28 +67,25 @@ Optional by schema, required in practice for any contributed pack. It carries
 `authors` with name and affiliation, `cohort`, `source_url`, `source_license`,
 and whatever notes make the derivation reproducible.
 
-Your name rides in the pack and appears on the public library card. That is the
-incentive, and it is why the field is not an afterthought.
+Your name rides in the pack and appears on the public library card.
 
 ## `brief_md`
 
 The page a player reads before pressing start. It is a required field, and
 forgetting it is the single most common first rejection.
 
-## Your optimum is discarded, and that is the interesting part
+## Your optimum is discarded and recomputed
 
 Whatever `optimal_cost_usd` you submit is stripped on ingest and recomputed by
 the platform's exact optimizer, then replayed through the real engine before
 anything reaches a player. Your number never becomes a published gold line.
 
-It is still worth submitting. The gate reports the difference back to you, and
-that disagreement is the most instructive artifact the exercise produces. A
-solver's answer is a hypothesis until the engine confirms it.
+Submit it anyway. The gate reports the difference back to you, and finding
+which constraint you dropped is the exercise.
 
-In the worked example that ships with this repository, the author's own optimum
-came in twenty-two thousand dollars below what the exact optimizer can prove
-reachable. The cause was a battery that starts empty and pays a toll on the way
-in. Finding which constraint you dropped is the exercise.
+In the worked example that ships here, the author's own optimum came in
+twenty-two thousand dollars below what the exact optimizer can prove reachable.
+The cause was a battery that starts empty and pays a toll on the way in.
 
 ## Identifiers
 
@@ -98,7 +94,7 @@ handle and never changes. Names and affiliations live in provenance, where they
 can be corrected.
 
 Contributed scenarios carry no difficulty rank and never join the catalogue's
-ladder. They sit on a shelf, which is a different thing from a rung.
+ladder.
 
 ## Running the gate
 

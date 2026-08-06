@@ -1,7 +1,6 @@
 # What Exedra Withholds
 
-Exedra is a deliberate subset. This page is the boundary, stated plainly, so
-nobody has to guess what is missing or wonder whether it was an oversight.
+Exedra is a subset of the platform. Here is the line.
 
 ## What is here
 
@@ -42,16 +41,13 @@ scarcity adder above a high percentile of annual peak. Deriving rather than
 restating is the safest posture available, and it is the posture this repository
 asks contributors to adopt.
 
-The other scenarios stay at the venue. Two reasons, and the second is the real
-one.
+The other scenarios stay at the venue, for two reasons.
 
-The weak reason is licensing. Not every substrate permits redistribution of
-derived series, and a public repository is the wrong place to be casual about
-that. See the data licensing rules the gate now enforces.
+Not every substrate permits redistribution of derived series. See the data
+licensing rules the gate enforces.
 
-The strong reason is that a scenario you have not played is worth more than one
-you have read. The catalogue is the venue's curriculum, and publishing its
-solutions here would spend it. Two examples are enough to write a third.
+And the catalogue is the venue's curriculum. Publishing its solutions here
+would spend it.
 
 ## Why the engine cannot be edited here
 
@@ -64,25 +60,21 @@ test asserts they are byte-identical to their source. A pull request that edits
 them is refused on principle rather than on merit, and the right path for an
 engine improvement is upstream. See [Hydration](Hydration).
 
-## What withholding does not mean
+## Nothing that decides a score is withheld
 
-It does not mean the withheld parts are secret. The engine, the scoring
-function, the schema, and the gate are the whole of what determines a score, and
-all four are here. Nothing that decides whether your scenario is accepted, or
-what a player's number means, is hidden.
+The engine, the scoring function, the schema, and the gate determine every
+score, and all four are here. What is withheld is infrastructure and
+population.
 
-What is withheld is infrastructure and population. Neither affects the physics,
-and neither is needed to build a day.
+## The venue's own code is published too
 
-It also does not mean the venue's own code is unavailable for reading. The
-sign-in flow, the session cookie, the problem-report endpoint, the connection
-check, the privacy policy source, and the full deployment binding configuration
-are published in
-[`inspect/`](https://github.com/martymcenroe/Exedra/tree/main/inspect), with
+The sign-in flow, the session cookie, the problem-report endpoint, the
+connection check, the privacy policy source, and the deployment binding
+configuration are in
+[`inspect/`](https://github.com/martymcenroe/Exedra/tree/main/inspect).
 [SECURITY.md](https://github.com/martymcenroe/Exedra/blob/main/SECURITY.md)
-summarising what they show: which hosts the software contacts, what runs in the
-browser, what is collected, and what is refused.
+summarises them: which hosts the software contacts, what runs in the browser,
+what is collected, what is refused.
 
-That directory is a reading copy rather than part of the toolkit, which is why
-it sits outside the table above. Withheld from the fork kit and hidden from the
-reader are different things, and only the first was ever intended.
+Those are reading copies, not part of the toolkit, which is why they are not in
+the table above.

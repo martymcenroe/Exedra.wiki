@@ -4,8 +4,7 @@ The engine is deterministic bookkeeping. Each simulated hour you commit three
 numbers, the engine resolves them by fixed rules, and the same commitments
 always produce the same day.
 
-**This page states those rules completely. Anything not stated here is not in
-the model.**
+**Anything not stated here is not in the model.**
 
 ## One turn, in order
 
@@ -31,7 +30,7 @@ A fill that feels like it should top the tank often will not. From half full, a
 400 MWh battery at eighty-eight percent takes 176 MWh from two hours of 100 MW
 charging and sits at 376. The last 24 MWh cost a third hour at about 27 MW.
 
-**Where the loss is booked is a convention, and it is load-bearing.** The engine
+**Where the loss is booked is a convention.** The engine
 books the whole round trip against filling rather than splitting the square root
 of efficiency across both legs. Either is defensible as long as the product is
 right and the choice is stated. Booking it on one leg keeps the optimizer's
@@ -53,8 +52,7 @@ own deviation from nominal draw.
 The generator permit counts hours of use, not energy. Running 1 MW for an hour
 consumes a full permit hour, the same as running the whole unit.
 
-That is how real run-hour permits work, and it is what creates the timing
-decision the scenario teaches. Spend permit hours where prices peak.
+Real run-hour permits work this way. Spend permit hours where prices peak.
 
 ## Determinism
 
@@ -79,10 +77,7 @@ The posture is believable, not certified. Every pack names its source data and
 the derivations applied, and the settlement says plainly where its numbers stop
 seeing.
 
-**That list is a commitment, not a disclaimer.** It is the checkable form of
-"believable, not certified." Anything added to the engine has to extend the list
-or falsify it, and a proposal that quietly makes the list wrong is a proposal to
-be refused.
+Anything added to the engine extends that list or falsifies it.
 
 ## Where the maximum comes from
 
@@ -96,8 +91,6 @@ Where no optimum can be certified, the scenario says so and awards no stars.
 
 This file is generated. One copy of the engine governs every scored episode
 everywhere, and a second copy that drifted would let a pack pass its gate on
-your machine and score differently at the venue. The failure would be silent,
-which is the worst kind.
+your machine and score differently at the venue, silently.
 
-If the engine is wrong, the right contribution is a scenario that demonstrates
-it, or an issue that argues it. See [Hydration](Hydration).
+If the engine is wrong, send a scenario that demonstrates it, or an issue. See [Hydration](Hydration).

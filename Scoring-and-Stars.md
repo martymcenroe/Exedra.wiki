@@ -14,7 +14,7 @@ Delivered relief is nominal grid draw minus actual grid draw, capped per turn at
 the amount asked. Buying yourself out of an obligation you were never given
 earns nothing.
 
-The two pull against each other on purpose. The cheapest day ignores the order.
+The two pull against each other. The cheapest day ignores the order.
 The most reliable day overpays. Every interesting decision in the game lives
 between them.
 
@@ -40,9 +40,7 @@ play rather than against other players.
 | **Silver** | Within two percent |
 | **Bronze** | Within three percent |
 
-A scenario whose optimum cannot be certified awards no stars and says so. That
-is not a defect. It is the platform declining to rank you against a line it
-cannot prove.
+A scenario whose optimum cannot be certified awards no stars and says so.
 
 ## Where the optimum comes from
 

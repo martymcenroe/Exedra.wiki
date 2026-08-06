@@ -1,7 +1,7 @@
 # The Competitor Contract
 
-The human at a browser and the agent at an API are two implementations of the
-same interface. This page is that interface.
+The human at a browser and the agent at an API are two implementations of one
+interface. This is that interface.
 
 The machine-readable companions are normative. Where this page and a schema
 disagree, the schema is right.

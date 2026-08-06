@@ -56,7 +56,7 @@ actually in the tree.
 | [The Engine](The-Engine) | The complete rules, and the list of what is not modeled |
 | [The Scenario Pack](The-Scenario-Pack) | The file you are actually writing |
 | [Scoring and Stars](Scoring-and-Stars) | The two metrics, their denominators, and where the maximum comes from |
-| [What Exedra Withholds](What-Exedra-Withholds) | What is deliberately not here, and why |
+| [What Exedra Withholds](What-Exedra-Withholds) | What is not here, and why |
 | [Hydration](Hydration) | How this repository is generated, and why you never edit the engine here |
 
 ---

@@ -67,5 +67,5 @@ a pull request that edits it will be rejected on principle rather than on merit.
 Improvements to the engine belong upstream, where one copy governs every scored
 episode.
 
-It is not a general-purpose grid simulator. It models energy bookkeeping at one
-seat, on purpose, and refuses to model the rest.
+It is not a general-purpose grid simulator. It models energy bookkeeping at one seat and
+nothing else.

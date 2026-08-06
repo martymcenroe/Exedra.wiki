@@ -1,7 +1,6 @@
 # The Venue
 
-Exedra makes no sense without the thing it stands outside. This page is what
-Palaestra is and why it was built. The live venue is at
+Palaestra is live at
 [palaestra.thrivetech.ai](https://palaestra.thrivetech.ai).
 
 ## One line
@@ -27,7 +26,7 @@ obligation differently, is a documented standards gap found reproducibly and
 cheaply.
 
 **Palaestra is a standards-needs discovery instrument disguised as a
-competition.** The disguise is load-bearing. Nobody attends a workshop called
+competition.** Nobody attends a workshop called
 "interconnection obligation ambiguity survey." Everybody wants to beat the
 scenario.
 

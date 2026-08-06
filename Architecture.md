@@ -44,10 +44,9 @@ A scenario is one JSON file, valid against a published schema. It carries the
 day's clock, the price series, the campus and its assets, the events, the
 scoring declaration, and its own provenance. Nothing in it executes.
 
-This is the boundary that lets the library grow without touching the platform,
-and it is the reason a contributor needs a text editor rather than a development
-environment. It is also what makes the gate possible: a thing that is only data
-can be checked completely before it is trusted.
+The library grows without touching the platform, a contributor needs a text
+editor rather than a development environment, and a thing that is only data can
+be checked completely before it is trusted.
 
 See [The Scenario Pack](The-Scenario-Pack).
 
@@ -58,7 +57,7 @@ observed, what may be done, how a turn resolves, what an episode looks like.
 
 The user interface is a client of that contract with no privileges. It cannot
 see anything an agent could not see, and it cannot do anything an agent could
-not do. That is what makes phase two a swap rather than a rewrite.
+not do. Phase two is a swap, not a rewrite.
 
 See [The Competitor Contract](The-Competitor-Contract).
 
