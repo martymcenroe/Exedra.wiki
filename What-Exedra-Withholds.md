@@ -23,8 +23,8 @@ nobody has to guess what is missing or wonder whether it was an oversight.
 |---|---|
 | The database schema and migrations | Episode storage is venue operations, not scenario authorship |
 | The leaderboard and standings | Rankings are a property of the venue's population, which does not exist on your machine |
-| Authentication | The venue uses LinkedIn OIDC; nothing here needs an identity |
-| Secrets and bindings | There are none to hold, which is the point |
+| An account system | The local runner has no players, so nothing in the toolkit needs an identity. The venue's sign-in code is not withheld: it is published for reading in [`inspect/`](https://github.com/martymcenroe/Exedra/tree/main/inspect) |
+| Secrets | They live in the deployment platform and appear in no file in either repository, which is why the binding configuration can be published |
 | Admin, support triage, and email | Operating a public service is a different job from writing a scenario |
 | The remaining scenarios | See below |
 | Funnel instrumentation | It measures the venue's players, who are not here |
@@ -73,3 +73,16 @@ what a player's number means, is hidden.
 
 What is withheld is infrastructure and population. Neither affects the physics,
 and neither is needed to build a day.
+
+It also does not mean the venue's own code is unavailable for reading. The
+sign-in flow, the session cookie, the problem-report endpoint, the connection
+check, the privacy policy source, and the full deployment binding configuration
+are published in
+[`inspect/`](https://github.com/martymcenroe/Exedra/tree/main/inspect), with
+[SECURITY.md](https://github.com/martymcenroe/Exedra/blob/main/SECURITY.md)
+summarising what they show: which hosts the software contacts, what runs in the
+browser, what is collected, and what is refused.
+
+That directory is a reading copy rather than part of the toolkit, which is why
+it sits outside the table above. Withheld from the fork kit and hidden from the
+reader are different things, and only the first was ever intended.
