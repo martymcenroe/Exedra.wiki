@@ -39,7 +39,7 @@ There is no column for anything else.
 
 Both are readable in
 [`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts):
-the claims the server reads, and the ones it drops.
+the claims the worker reads, and the ones it drops.
 
 ## The problem-report trace
 

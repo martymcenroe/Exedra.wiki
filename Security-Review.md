@@ -15,13 +15,16 @@ below is verifiable against published source, linked at the bottom.
 
 ## Outbound network
 
-| Destination | When | Purpose |
-|---|---|---|
-| `www.linkedin.com` | Sign-in only | OAuth consent, as a top-level browser navigation |
-| `api.linkedin.com` | Sign-in only | Server-to-server exchange of authorization code for name and email |
+"The worker" below means the Palaestra service itself, running on Cloudflare.
+"The browser" means the user's machine, on the user's network.
 
-The server contacts no other host. The browser contacts no host other than
-`palaestra.thrivetech.ai`.
+| Who | Destination | When | Purpose |
+|---|---|---|---|
+| Browser | `www.linkedin.com` | Sign-in only | OAuth consent, as a top-level page navigation |
+| Worker | `api.linkedin.com` | Sign-in only | Exchanges the authorization code for name and email |
+
+The worker contacts no other host. The browser contacts no host other than
+`palaestra.thrivetech.ai` and, during sign-in, `www.linkedin.com`.
 
 There is no CDN, analytics, web font, advertising network, tracking pixel, or
 error-reporting service. The only external strings in the built JavaScript are
@@ -37,9 +40,9 @@ Four hops. Each line is the host contacted and by whom.
 | 1 | Browser | `palaestra.thrivetech.ai` | `GET https://palaestra.thrivetech.ai/api/auth/login` |
 | 2 | Browser | `www.linkedin.com` | Redirected to LinkedIn's consent page, carrying the public client id and a random `state` |
 | 3 | Browser | `palaestra.thrivetech.ai` | LinkedIn redirects back: `GET https://palaestra.thrivetech.ai/api/auth/callback?code=…&state=…` |
-| 4 | Server | `api.linkedin.com` | Server-to-server over TLS. Exchanges `code` for an ID token. The browser is not involved. |
+| 4 | Palaestra worker, on Cloudflare | `api.linkedin.com` | Over TLS. Exchanges `code` for an ID token. The user's browser and network are not involved. |
 
-The server then writes the player record and sets one session cookie.
+The worker then writes the player record and sets one session cookie.
 
 **Hop 3 returns to `palaestra.thrivetech.ai`, not to LinkedIn.** A filter that
 permits `palaestra.thrivetech.ai` generally but blocks
@@ -47,9 +50,12 @@ permits `palaestra.thrivetech.ai` generally but blocks
 the user has already authenticated with LinkedIn. The user sees a block page at
 the end of a successful login, which reads as the site being broken.
 
-Both hosts must be reachable for sign-in to complete:
-`palaestra.thrivetech.ai` and `www.linkedin.com` from the browser,
-`api.linkedin.com` from the server.
+**What a network filter has to allow: two hosts, both from the user's browser.**
+`palaestra.thrivetech.ai` and `www.linkedin.com`.
+
+Hop 4 is made by the Palaestra worker running on Cloudflare. It never crosses
+the user's network, so filtering there cannot affect it and no rule is needed
+for `api.linkedin.com`.
 
 ## Authentication and session
 
@@ -122,7 +128,7 @@ Copies of the running code:
 - [`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts) — the sign-in flow
 - [`inspect/worker/session.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/session.ts) — session signing and verification
 - [`inspect/worker/support.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/support.ts) — the unauthenticated endpoint and its caps
-- [`inspect/wrangler.jsonc`](https://github.com/martymcenroe/Exedra/blob/main/inspect/wrangler.jsonc) — every binding the server has, two values redacted and marked
+- [`inspect/wrangler.jsonc`](https://github.com/martymcenroe/Exedra/blob/main/inspect/wrangler.jsonc) — every binding the worker has, two values redacted and marked
 - [SECURITY.md](https://github.com/martymcenroe/Exedra/blob/main/SECURITY.md)
 
 ## Contact
