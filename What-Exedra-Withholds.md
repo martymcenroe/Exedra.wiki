@@ -1,6 +1,6 @@
 # What Exedra Withholds
 
-Exedra is a subset of the platform. Here is the line.
+Exedra is a subset, public repository of the Palaestra learning platform.
 
 ## What is here
 
