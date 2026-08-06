@@ -58,6 +58,8 @@ actually in the tree.
 | [Scoring and Stars](Scoring-and-Stars) | The two metrics, their denominators, and where the maximum comes from |
 | [What Exedra Withholds](What-Exedra-Withholds) | What is not here, and why |
 | [Hydration](Hydration) | How this repository is generated, and why you never edit the engine here |
+| [Security Review](Security-Review) | For a security reviewer: hosts, sign-in, sessions, authorization, secrets, logging |
+| [Privacy Review](Privacy-Review) | For a data-protection reviewer: data held, retention, sub-processors, rights |
 
 ---
 

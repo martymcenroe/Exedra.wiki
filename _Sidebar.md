@@ -20,5 +20,9 @@
 - [What Exedra Withholds](What-Exedra-Withholds)
 - [Hydration](Hydration)
 
+*For reviewers*
+- [Security Review](Security-Review)
+- [Privacy Review](Privacy-Review)
+
 ---
 [Play at Palaestra](https://palaestra.thrivetech.ai)
