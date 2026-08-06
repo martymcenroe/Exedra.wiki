@@ -30,16 +30,26 @@ markdown library's error messages. None is fetched at runtime.
 
 ## Sign-in flow
 
-1. Browser requests `/api/auth/login`. Server redirects to LinkedIn with the
-   public client id, a redirect URI, and a random `state`.
-2. LinkedIn authenticates the user and redirects to
-   `/api/auth/callback?code=…&state=…`.
-3. Server validates `state`, then exchanges `code` for an ID token over TLS to
-   `api.linkedin.com`.
-4. Server writes the player record and sets one session cookie.
+Four hops. Each line is the host contacted and by whom.
 
-**A filter that permits the domain but blocks `/api/auth/callback` will fail
-sign-in after the user has already authenticated.**
+| # | Who | Host contacted | Request |
+|---|---|---|---|
+| 1 | Browser | `palaestra.thrivetech.ai` | `GET https://palaestra.thrivetech.ai/api/auth/login` |
+| 2 | Browser | `www.linkedin.com` | Redirected to LinkedIn's consent page, carrying the public client id and a random `state` |
+| 3 | Browser | `palaestra.thrivetech.ai` | LinkedIn redirects back: `GET https://palaestra.thrivetech.ai/api/auth/callback?code=…&state=…` |
+| 4 | Server | `api.linkedin.com` | Server-to-server over TLS. Exchanges `code` for an ID token. The browser is not involved. |
+
+The server then writes the player record and sets one session cookie.
+
+**Hop 3 returns to `palaestra.thrivetech.ai`, not to LinkedIn.** A filter that
+permits `palaestra.thrivetech.ai` generally but blocks
+`https://palaestra.thrivetech.ai/api/auth/callback` will fail sign-in *after*
+the user has already authenticated with LinkedIn. The user sees a block page at
+the end of a successful login, which reads as the site being broken.
+
+Both hosts must be reachable for sign-in to complete:
+`palaestra.thrivetech.ai` and `www.linkedin.com` from the browser,
+`api.linkedin.com` from the server.
 
 ## Authentication and session
 
@@ -79,12 +89,14 @@ file is uploaded. No user-supplied content is rendered to other users.
 
 ## Unauthenticated endpoints
 
+All on `palaestra.thrivetech.ai`.
+
 | Endpoint | Limits |
 |---|---|
-| `GET /api/health` | None needed |
-| `GET /api/scenarios` | Read-only catalogue |
-| `POST /api/support` | Message ≤ 2000 chars, page ≤ 200 chars, attached trace ≤ 64 KB. Hard caps, enforced before any write. |
-| `GET /api/unsubscribe/:token` | Signed token |
+| `GET https://palaestra.thrivetech.ai/api/health` | None needed |
+| `GET https://palaestra.thrivetech.ai/api/scenarios` | Read-only catalogue |
+| `POST https://palaestra.thrivetech.ai/api/support` | Message ≤ 2000 chars, page ≤ 200 chars, attached trace ≤ 64 KB. Hard caps, enforced before any write. |
+| `GET https://palaestra.thrivetech.ai/api/unsubscribe/:token` | Signed token |
 
 Everything else requires a valid session and returns `403` without one.
 
