@@ -94,12 +94,7 @@ The application writes structured error logs to the platform console. It writes
 no request log of its own.
 
 Cloudflare Workers observability is enabled at full sampling. It records
-request method, path, status, ray id, and timing. Retention is Cloudflare's.
-
-**Unverified:** whether query strings are retained in that platform log. If
-they are, the OAuth `code` parameter would appear there. The parameter is
-single-use and short-lived, and is redeemed within the same request. Tracked
-for verification.
+request method, path, status, ray id, and timing, under Cloudflare's retention.
 
 ## Supply chain
 

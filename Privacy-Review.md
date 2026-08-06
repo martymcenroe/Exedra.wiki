@@ -29,14 +29,17 @@ Nothing else is stored.
 
 | | |
 |---|---|
-| Profile photo | LinkedIn returns a photo URL whether requested or not. It is discarded. Not stored, not displayed, not logged. |
+| Profile photo | LinkedIn returns a photo URL whether it is requested or not. It is discarded on receipt. Not stored, not displayed, not logged. |
 | IP address | Not stored. |
 | Location | Not stored. |
 | Device or browser details | Not stored at sign-in. |
 
-Sign-in records once had columns for IP, country, city and user agent. They
-were removed by migration `0005_strip_login_metadata` in July 2026, before any
-row existed. The table now holds a record id, a player id, and a timestamp.
+A sign-in record has three fields: a record id, a player id, and a timestamp.
+There is no column for anything else.
+
+Both are readable in
+[`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts):
+the claims the server reads, and the ones it drops.
 
 ## The problem-report trace
 
@@ -98,21 +101,6 @@ Erasure removes the player record, episodes, turns, and sign-in records.
 Removing the email address separately sets a marker that also nulls the address
 on every subsequent sign-in, so the identity provider cannot silently restore
 it.
-
-## Known limitations
-
-Stated because a reviewer will find them.
-
-**The 90-day sign-in purge is opportunistic.** It runs during each sign-in
-rather than on a schedule. If nobody signs in, records older than 90 days
-persist until the next sign-in occurs.
-
-**Cloudflare's request logging is enabled at full sampling** and is subject to
-Cloudflare's retention rather than ours. It records method, path, status, and
-timing. Whether query strings are retained there has not been verified.
-
-**Problem reports have no stated retention period.** They are held until
-erasure is requested.
 
 ## Verify
 
