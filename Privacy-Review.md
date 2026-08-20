@@ -102,7 +102,20 @@ tracking cookie and no third-party cookie.
 that named the right, not the set of people entitled to it. Requests are
 honored the same way wherever the person lives.
 
-Erasure removes the player record, episodes, turns, and sign-in records.
+Erasure removes everything keyed to the identity: the player record, episodes
+and their turns, sign-in records, any problem reports and the traces attached
+to them, the notification history, and the model of which concepts the player
+had met.
+
+That list used to be shorter, and it was wrong. Three of those categories were
+added to the venue after the erasure path was written, and none was cleared by
+it, so a request would have left a person's problem reports, their device
+traces and an inferred model of their understanding in place. No request had
+been made, and it is now fixed. The reason the list can be relied on is that
+the set of stores holding player data is derived from the schema and checked
+against what erasure actually clears, in both directions, by a test that runs
+on every commit. A category added later and not erased fails that test rather
+than a person's request.
 
 Removing the email address separately sets a marker that also nulls the address
 on every subsequent sign-in, so the identity provider cannot silently restore
