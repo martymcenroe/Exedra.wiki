@@ -110,10 +110,22 @@ tracking cookie and no third-party cookie.
 
 | Right | Mechanism | Timing |
 |---|---|---|
-| Access and portability | "Export my data" on the profile, self-service | Immediate |
+| Access and portability | Email `GDPR-request@` for everything held; "Export my data" on the profile covers the account, episodes and turns, and sign-in times | Within 30 days; the self-service subset is immediate |
 | Erasure | Email `GDPR-request@` | Within 30 days |
 | Remove email address only | "Remove my address" on the profile | Immediate |
 | Withdraw notification consent | Profile, or a one-click link in any notification | Immediate |
+
+**The export button is a convenience, not the boundary of the right.** It
+carries the account, every episode and turn, and sign-in times. It does not
+carry problem reports and their traces, notification bookkeeping, or the
+inferred model of which concepts a player has met — those are sent on request,
+by the same address and on the same terms as an erasure.
+
+The distinction is worth stating because the page previously implied the button
+was exhaustive. It was, when it was written and the venue held four kinds of
+player data; it stopped being so as three more arrived, and no button was ever
+what the right of access required. Narrowing the claim leaves the right
+untouched and makes the sentence true.
 
 **Erasure does not depend on jurisdiction.** The address names the regulation
 that named the right, not the set of people entitled to it. Requests are
