@@ -20,11 +20,17 @@ below is verifiable against published source, linked at the bottom.
 
 | Who | Destination | When | Purpose |
 |---|---|---|---|
-| Browser | `www.linkedin.com` | Sign-in only | OAuth consent, as a top-level page navigation |
-| Worker | `api.linkedin.com` | Sign-in only | Exchanges the authorization code for name and email |
+| Browser | `www.linkedin.com` | LinkedIn sign-in only | OAuth consent, as a top-level page navigation |
+| Browser | `github.com` | GitHub sign-in only, once GitHub sign-in is switched on | OAuth consent, as a top-level page navigation |
+| Worker | `www.linkedin.com` | LinkedIn sign-in only | Exchanges the authorization code for an access token |
+| Worker | `api.linkedin.com` | LinkedIn sign-in only | Reads the player's name and email address |
+| Worker | `github.com` | GitHub sign-in only, once GitHub sign-in is switched on | Exchanges the authorization code for an access token |
+| Worker | `api.github.com` | GitHub sign-in only, once GitHub sign-in is switched on | Reads the player's numeric id, name, and email addresses |
+| Worker | `email.us-east-1.amazonaws.com` | Once player mail is switched on | Sends mail a player asked for, through AWS's email service |
 
 The worker contacts no other host. The browser contacts no host other than
-`palaestra.thrivetech.ai` and, during sign-in, `www.linkedin.com`.
+`palaestra.thrivetech.ai` and, during sign-in, the consent page of the provider
+the player chose: `www.linkedin.com` or `github.com`.
 
 There is no CDN, analytics, web font, advertising network, tracking pixel, or
 error-reporting service. The only external strings in the built JavaScript are
@@ -33,35 +39,37 @@ markdown library's error messages. None is fetched at runtime.
 
 ## Sign-in flow
 
-Four hops. Each line is the host contacted and by whom.
+Sign-in takes four hops.
 
 | # | Who | Host contacted | Request |
 |---|---|---|---|
-| 1 | Browser | `palaestra.thrivetech.ai` | `GET https://palaestra.thrivetech.ai/api/auth/login` |
-| 2 | Browser | `www.linkedin.com` | Redirected to LinkedIn's consent page, carrying the public client id and a random `state` |
-| 3 | Browser | `palaestra.thrivetech.ai` | LinkedIn redirects back: `GET https://palaestra.thrivetech.ai/api/auth/callback?code=…&state=…` |
-| 4 | Palaestra worker, on Cloudflare | `api.linkedin.com` | Over TLS. Exchanges `code` for an ID token. The user's browser and network are not involved. |
+| 1 | Browser | `palaestra.thrivetech.ai` | `GET https://palaestra.thrivetech.ai/api/auth/linkedin`, or `GET https://palaestra.thrivetech.ai/api/auth/github` |
+| 2 | Browser | `www.linkedin.com` or `github.com` | Redirected to the provider's consent page, carrying the public client id and a random `state` |
+| 3 | Browser | `palaestra.thrivetech.ai` | The provider redirects back: `GET https://palaestra.thrivetech.ai/api/auth/callback?code=…&state=…` from LinkedIn, or `GET https://palaestra.thrivetech.ai/api/auth/github/callback?code=…&state=…` from GitHub |
+| 4 | Palaestra worker, on Cloudflare | `www.linkedin.com` and `api.linkedin.com`, or `github.com` and `api.github.com` | Over TLS. Exchanges `code` for an access token, then reads the profile. The token is discarded after these calls. The user's browser and network are not involved. |
 
 The worker then writes the player record and sets one session cookie.
 
-**Hop 3 returns to `palaestra.thrivetech.ai`, not to LinkedIn.** A filter that
-permits `palaestra.thrivetech.ai` generally but blocks
-`https://palaestra.thrivetech.ai/api/auth/callback` will fail sign-in *after*
-the user has already authenticated with LinkedIn. The user sees a block page at
-the end of a successful login, which reads as the site being broken.
+**The provider sends the browser back to `palaestra.thrivetech.ai` at hop 3.**
+A filter that permits `palaestra.thrivetech.ai` generally but blocks
+`https://palaestra.thrivetech.ai/api/auth/callback` or
+`https://palaestra.thrivetech.ai/api/auth/github/callback` fails the sign-in
+after the user has authenticated with the provider. The user then sees a block
+page where a successful login should end, and reads it as a broken site.
 
-**What a network filter has to allow: two hosts, both from the user's browser.**
-`palaestra.thrivetech.ai` and `www.linkedin.com`.
+**A network filter has to allow `palaestra.thrivetech.ai` and the consent host
+of each provider a user may choose, all from the user's browser.** The consent
+host is `www.linkedin.com` for LinkedIn and `github.com` for GitHub.
 
 Hop 4 is made by the Palaestra worker running on Cloudflare. It never crosses
 the user's network, so filtering there cannot affect it and no rule is needed
-for `api.linkedin.com`.
+for `api.linkedin.com` or `api.github.com`.
 
 ## Authentication and session
 
 | Property | Value |
 |---|---|
-| Providers | LinkedIn OpenID Connect. No others. |
+| Providers | LinkedIn OpenID Connect, and GitHub OAuth once GitHub sign-in is on. No others. |
 | Passwords | None exist. None is created, transmitted, stored, or recoverable. |
 | Session token | HMAC-SHA256 over an internal player id, keyed by a server-side secret |
 | Verified | Locally, by recomputing the signature. Not a bearer token for any third party. |
@@ -81,11 +89,13 @@ allowlist grants nothing, including to the operator.
 
 ## Secrets
 
-`SESSION_SECRET` and `LINKEDIN_CLIENT_SECRET` are set through the deployment
-platform and appear in no file in either repository.
+The deployment platform holds every secret, and no file in either repository
+holds one. The secrets are `SESSION_SECRET` and `LINKEDIN_CLIENT_SECRET`, with
+`GITHUB_CLIENT_SECRET` when GitHub sign-in is in use. Player mail adds the
+AWS key pair `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
 
-`LINKEDIN_CLIENT_ID` is public by construction; it travels in the address bar
-of every sign-in.
+`LINKEDIN_CLIENT_ID` and `GITHUB_CLIENT_ID` are public by construction; each
+travels in the address bar of its provider's sign-in.
 
 ## What executes in the browser
 
@@ -125,10 +135,10 @@ package registry.
 
 Copies of the running code:
 
-- [`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts) — the sign-in flow
-- [`inspect/worker/session.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/session.ts) — session signing and verification
-- [`inspect/worker/support.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/support.ts) — the unauthenticated endpoint and its caps
-- [`inspect/wrangler.jsonc`](https://github.com/martymcenroe/Exedra/blob/main/inspect/wrangler.jsonc) — every binding the worker has, two values redacted and marked
+- [`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts): the sign-in flow
+- [`inspect/worker/session.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/session.ts): session signing and verification
+- [`inspect/worker/support.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/support.ts): the unauthenticated endpoint and its caps
+- [`inspect/wrangler.jsonc`](https://github.com/martymcenroe/Exedra/blob/main/inspect/wrangler.jsonc): every binding the worker has, with each redacted value marked
 - [SECURITY.md](https://github.com/martymcenroe/Exedra/blob/main/SECURITY.md)
 
 ## Contact
