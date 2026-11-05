@@ -46,8 +46,15 @@ is what shedding a megawatt-hour of customer load costs you in refunds.
 
 ## `events`
 
-Conservation appeals and curtailment orders, each announced at a turn and active
-over listed turns.
+Each event carries the `turn` that announces it and the list of turns it covers,
+`turns_active`. The schema has six types:
+
+- `conservation_appeal`: a voluntary request to draw less, with a credit of `credit_usd_per_mwh` for each megawatt-hour of relief.
+- `curtailment_order`: a mandatory cut of `mw_requested`, and the reliability metric measures the relief delivered against it.
+- `absorption_appeal`: a request to draw more during a surplus, with a credit of `credit_usd_per_mwh` for each megawatt-hour above nominal demand.
+- `notice`: information only. The player sees its `notice_md` while it is active, and no arithmetic reads it.
+- `flow_order`: a pipeline's operational flow order. On each active turn the named `commitment` settles against `tolerance_mw` in place of its own tolerance, and the order stays hidden until its turn.
+- `emergency_order`: an FPA 202(c) emergency order. On each active turn where its `condition` holds, gas output spends no permit hour.
 
 **Keep appeal and order windows disjoint.** The engine pays no voluntary credit
 under an order, and the optimizer refuses a pack whose windows overlap. A pack
