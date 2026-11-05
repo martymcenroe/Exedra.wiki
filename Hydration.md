@@ -30,6 +30,10 @@ The generated set is the four things that determine a score:
 - the scenario pack schema
 - the acceptance gate, together with the exact optimizer
 
+The export also generates the code copies in `inspect/`: the venue's sign-in
+flow, session signing, problem-report endpoint, connection check, and privacy
+policy source. A reader of `inspect/` therefore reads the running code itself.
+
 A test in this repository asserts that each generated file is byte-identical to
 what the export produces. The test fails if anyone edits one here.
 
