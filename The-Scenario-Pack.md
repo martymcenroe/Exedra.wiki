@@ -14,8 +14,8 @@ step_minutes  turns  start_hour_local
 site  grid  events  scoring
 ```
 
-Optional: `provenance`, `coach_md`, `difficulty_rank`,
-`requires_concepts`.
+Optional: `coach_md`, `difficulty_rank`, and `requires_concepts`. A contributed
+pack must also carry `provenance`, as the section of that name sets out.
 
 ## The day's clock
 
@@ -63,9 +63,10 @@ draw, every hour. It is the denominator every cost number is reported against.
 
 ## `provenance`
 
-Optional by schema, required in practice for any contributed pack. It carries
-`authors` with name and affiliation, `cohort`, `source_url`, `source_license`,
-and whatever notes make the derivation reproducible.
+The schema requires it for every contributed pack, the ones with a `C-` id. It
+must carry `authors` with name and affiliation, `cohort`, `source`,
+`source_url`, and `source_license`, plus whatever notes make the derivation
+reproducible. A catalog pack may leave it out.
 
 Your name rides in the pack and appears on the public library card.
 
