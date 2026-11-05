@@ -65,10 +65,11 @@ randomness.
 
 ## What is modeled, and what is not
 
-**Modeled:** hourly energy accounting on real public price and load series,
-conservation appeals and curtailment orders with credits and measured delivery,
-battery and generator limits, and a certified maximum score where one can be
-proven.
+**Modeled:** hourly energy accounting on public price and load series; battery
+and generator limits; and conservation appeals and curtailment orders, with
+their credits and measured delivery. Each day the optimizer solves exactly gets a
+certified maximum score. The provenance of each pack states whether its series are real public data,
+synthetic public data, or hand-authored numbers.
 
 **Not modeled:** power flow, voltage, frequency, ramp rates, battery
 degradation, temperature, and the rest of the grid's machinery.
