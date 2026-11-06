@@ -1,8 +1,11 @@
 # The Engine
 
 The engine is deterministic bookkeeping. Each simulated hour you commit three
-numbers, the engine resolves them by fixed rules, and the same commitments
-always produce the same day.
+numbers: curtailment, battery flow, and generator output. Some scenarios also
+ask for a decision during the day, such as whether to accept an appeal, and [The
+Design Interview](The-Design-Interview) lists each kind. The engine resolves
+every number and every decision by fixed rules, and the same choices always
+produce the same day.
 
 **Anything not stated here is not in the model.**
 
@@ -41,8 +44,16 @@ for every stored episode.
 ## Money
 
 The hour's bill is grid energy at the hour's price, plus generator fuel at its
-stated cost, plus SLA refunds for every megawatt-hour of customer load you shed,
-minus any conservation credit you earned.
+stated cost or at that hour's price in a fuel series, plus the premium of the
+fuel supply you chose, plus an SLA refund on each megawatt-hour of shed customer
+load. The bill then subtracts the credit of each accepted conservation or
+absorption appeal.
+
+A commitment settles on its own clock. A demand-response enrollment pays you its
+capacity price on the turn of enrollment. It charges the nonperformance price for
+relief short of the enrollment under a curtailment order in its window. You pay
+the imbalance price for gas outside a nomination's tolerance in each hour of the
+nomination's window.
 
 On scenarios where the grid answers back, the price you pay also moves with your
 own deviation from nominal draw.
@@ -53,6 +64,9 @@ The generator permit counts hours of use, not energy. Running 1 MW for an hour
 consumes a full permit hour, the same as running the whole unit.
 
 Real run-hour permits work this way. Spend permit hours where prices peak.
+
+An emergency order in force suspends the count, and an hour run under it spends
+no permit hour.
 
 ## Determinism
 
@@ -65,11 +79,23 @@ randomness.
 
 ## What is modeled, and what is not
 
-**Modeled:** hourly energy accounting on public price and load series; battery
-and generator limits; and conservation appeals and curtailment orders, with
-their credits and measured delivery. Each day the optimizer solves exactly gets a
-certified maximum score. The provenance of each pack states whether its series are real public data,
-synthetic public data, or hand-authored numbers.
+**Modeled:**
+
+- hourly energy accounting on public price and load series, within the limits of
+  the battery and the generator;
+- the generator's permit hours, fuel price series, fuel supply options, and stocks;
+- the grid's import limit and its forecasts;
+- observation outages, announced or silent;
+- six event types (conservation appeals, absorption appeals, curtailment orders,
+  notices, flow orders, and emergency orders), with their credits and measured
+  delivery;
+- two commitments, which are nominations and demand response.
+
+[The Design Interview](The-Design-Interview) gives each mechanic's field and
+rule.
+
+A scenario's provenance states whether each series is public data, real or
+synthetic, or a set of numbers written by hand.
 
 **Not modeled:** power flow, voltage, frequency, ramp rates, battery
 degradation, temperature, and the rest of the grid's machinery.
