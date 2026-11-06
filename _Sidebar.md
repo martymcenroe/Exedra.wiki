@@ -13,6 +13,7 @@
 - [The Engine](The-Engine)
 
 *What you write*
+- [The Design Interview](The-Design-Interview)
 - [The Scenario Pack](The-Scenario-Pack)
 - [Scoring and Stars](Scoring-and-Stars)
 

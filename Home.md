@@ -53,6 +53,7 @@ actually in the tree.
 | [Architecture](Architecture) | How the platform is built and why it splits where it does |
 | [The Competitor Contract](The-Competitor-Contract) | The interface every player and every agent speaks |
 | [The Engine](The-Engine) | The complete rules, and the list of what is not modeled |
+| [The Design Interview](The-Design-Interview) | A prompt that has an LLM interview you on the design, then build the pack |
 | [The Scenario Pack](The-Scenario-Pack) | The file you are actually writing |
 | [Scoring and Stars](Scoring-and-Stars) | The two metrics, their denominators, and where the maximum comes from |
 | [What Exedra Withholds](What-Exedra-Withholds) | What is not here, and why |
