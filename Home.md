@@ -31,18 +31,17 @@ rather than here. [Hydration](Hydration) explains why, and what to send instead.
 
 ## Status
 
-**These pages are ahead of the repository.** They describe Exedra as designed.
 The code arrives by export from the platform, and this table says what is
 actually in the tree.
 
 | Part | State |
 |---|---|
 | Goals and architecture | Written |
-| Engine, scoring, schema | Not yet exported |
-| Acceptance gate and optimizer | Not yet exported |
-| First Shift and Curtailment Order | Not yet exported |
-| Local runner | Not yet built |
-| Contribution tutorials and prompts | Not yet written |
+| Engine, scoring, schema | Exported |
+| Acceptance gate and optimizer | Exported |
+| First Shift and Curtailment Order | Exported |
+| Local runner | In the tree, at `web/runner/play.ts` |
+| Quickstart and contribution kit | In the tree, at `QUICKSTART.md` and `kit/` |
 
 ## Start here
 
