@@ -119,7 +119,6 @@ one, with its reason, in a list that a test checks against the router.
 | `POST https://palaestra.thrivetech.ai/api/auth/logout` | A caller whose session has already expired must still be able to sign out |
 | `GET https://palaestra.thrivetech.ai/api/scenarios` | Read-only catalog metadata, never pack content |
 | `GET https://palaestra.thrivetech.ai/api/leaderboard/:scenarioId` | Public board read. The query itself leaves out every player who opted out. |
-| `POST https://palaestra.thrivetech.ai/api/support` | Message ≤ 2000 chars, page ≤ 200 chars, attached trace ≤ 64 KB. Hard caps, enforced before any write. |
 | `GET https://palaestra.thrivetech.ai/api/unsubscribe/:token` | Signed token |
 | `POST https://palaestra.thrivetech.ai/api/unsubscribe/:token` | Signed token, separate from the session token |
 | Any other path under `https://palaestra.thrivetech.ai/api/` | The catch-all `404`. Reveals only that the path is not a route. |
@@ -127,6 +126,23 @@ one, with its reason, in a list that a test checks against the router.
 Every other route requires a valid session. A player's route answers `403` to a
 caller without one. An administrative route answers `404` instead, which hides
 the route's existence.
+
+The worker also records, for each unauthenticated route that writes, why it
+needs no rate limit, and a test fails when one has no reason. Sign-out writes
+once per session, because its one write ends that session. An unsubscribe sets
+one flag on its own player, and the worker refuses a forged token before any write.
+The two sign-in callbacks write only after exchanging a single-use code from the
+provider. The catch-all writes nothing.
+
+The support form, `POST https://palaestra.thrivetech.ai/api/support`, takes
+reports from signed-in players only. It answers `403` to a caller without a
+session. The worker then stores no report and sends no mail. Each player may send 60
+reports a minute. Past that the form answers `429` with `Retry-After: 60`. The
+worker keeps every report, but past 20 in an hour it mails the operator one
+digest, then nothing until the hour's count falls back. Past 100 reports with a
+trace in an hour, the worker keeps a report without its trace. If the limiter is missing or fails, the form
+answers `503` and stores nothing. A message is at most 2000 characters, a page
+200, and a trace 64 KB, checked before any write.
 
 ## Logging
 
@@ -149,7 +165,7 @@ Copies of the running code:
 
 - [`inspect/worker/auth.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/auth.ts): the sign-in flow
 - [`inspect/worker/session.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/session.ts): session signing and verification
-- [`inspect/worker/support.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/support.ts): the unauthenticated endpoint and its caps
+- [`inspect/worker/support.ts`](https://github.com/martymcenroe/Exedra/blob/main/inspect/worker/support.ts): the support form, its session check, its limits, and its caps
 - [`inspect/wrangler.jsonc`](https://github.com/martymcenroe/Exedra/blob/main/inspect/wrangler.jsonc): every binding the worker has, with each redacted value marked
 - [SECURITY.md](https://github.com/martymcenroe/Exedra/blob/main/SECURITY.md)
 
