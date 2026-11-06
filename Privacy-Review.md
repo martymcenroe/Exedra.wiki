@@ -105,10 +105,12 @@ no analytics processor, because there is no analytics.
 
 | Cookie | Purpose | Lifetime |
 |---|---|---|
-| Session | Signed player identifier | 30 days |
-| Return path | Preserves the destination across the OAuth redirect | 10 minutes |
+| Session, `palaestra_session` | Signed player identifier | 30 days |
+| Sign-in state, `palaestra_oauth_state` | A random value the provider must echo back, so the callback can refuse a forged return | 10 minutes, deleted at the callback |
+| Return path, `palaestra_oauth_return` | Preserves the destination across the OAuth redirect | 10 minutes, deleted once sign-in completes |
 
-Both are first-party, `HttpOnly`, `Secure`, `SameSite=Lax`. There is no
+All three are first-party, `HttpOnly`, `Secure`, `SameSite=Lax`. The browser
+sends the two sign-in cookies only to paths under `/api/auth`. There is no
 tracking cookie and no third-party cookie.
 
 ## Rights, and how they are exercised
