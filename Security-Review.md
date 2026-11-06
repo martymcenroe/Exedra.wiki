@@ -105,16 +105,28 @@ file is uploaded. No user-supplied content is rendered to other users.
 
 ## Unauthenticated endpoints
 
-All on `palaestra.thrivetech.ai`.
+Every endpoint here is on `palaestra.thrivetech.ai`. The worker declares each
+one, with its reason, in a list that a test checks against the router.
 
 | Endpoint | Limits |
 |---|---|
-| `GET https://palaestra.thrivetech.ai/api/health` | None needed |
-| `GET https://palaestra.thrivetech.ai/api/scenarios` | Read-only catalogue |
+| `GET https://palaestra.thrivetech.ai/api/health` | Liveness. Carries no player data. |
+| `GET https://palaestra.thrivetech.ai/api/auth/me` | Answers "nobody" for a visitor, which the client needs before it can offer sign-in |
+| `GET https://palaestra.thrivetech.ai/api/auth/linkedin` | Starts LinkedIn sign-in. A session cannot be required to obtain one. |
+| `GET https://palaestra.thrivetech.ai/api/auth/callback` | Finishes LinkedIn sign-in and mints the session, so it runs before one exists. Checks the `state` value. |
+| `GET https://palaestra.thrivetech.ai/api/auth/github` | Starts GitHub sign-in, once GitHub sign-in is on. Refuses with a named error until then. |
+| `GET https://palaestra.thrivetech.ai/api/auth/github/callback` | Finishes GitHub sign-in and mints the session. Checks the `state` value. |
+| `POST https://palaestra.thrivetech.ai/api/auth/logout` | A caller whose session has already expired must still be able to sign out |
+| `GET https://palaestra.thrivetech.ai/api/scenarios` | Read-only catalog metadata, never pack content |
+| `GET https://palaestra.thrivetech.ai/api/leaderboard/:scenarioId` | Public board read. The query itself leaves out every player who opted out. |
 | `POST https://palaestra.thrivetech.ai/api/support` | Message ≤ 2000 chars, page ≤ 200 chars, attached trace ≤ 64 KB. Hard caps, enforced before any write. |
 | `GET https://palaestra.thrivetech.ai/api/unsubscribe/:token` | Signed token |
+| `POST https://palaestra.thrivetech.ai/api/unsubscribe/:token` | Signed token, separate from the session token |
+| Any other path under `https://palaestra.thrivetech.ai/api/` | The catch-all `404`. Reveals only that the path is not a route. |
 
-Everything else requires a valid session and returns `403` without one.
+Every other route requires a valid session. A player's route answers `403` to a
+caller without one. An administrative route answers `404` instead, which hides
+the route's existence.
 
 ## Logging
 
