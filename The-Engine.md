@@ -43,11 +43,12 @@ for every stored episode.
 
 ## Money
 
-The hour's bill is grid energy at the hour's price, plus generator fuel at its
-stated cost or at that hour's price in a fuel series, plus the premium of the
-fuel supply you chose, plus an SLA refund on each megawatt-hour of shed customer
-load. The bill then subtracts the credit of each accepted conservation or
-absorption appeal.
+The hour's bill starts with grid energy at the hour's price. Generator fuel adds
+its stated cost or that hour's price in a fuel series, and an hour on a second
+fuel adds that fuel's own price. The bill adds the premium of the fuel supply you
+chose and a service level agreement (SLA) refund on each megawatt-hour of shed
+customer load. The bill then subtracts the credit of each accepted conservation
+or absorption appeal.
 
 A commitment settles on its own clock. A demand-response enrollment pays you its
 capacity price on the turn of enrollment. It charges the nonperformance price for
@@ -68,6 +69,18 @@ Real run-hour permits work this way. Spend permit hours where prices peak.
 An emergency order in force suspends the count, and an hour run under it spends
 no permit hour.
 
+## A second fuel
+
+Some generators burn fuel oil or another second fuel as well as pipeline gas.
+The plant burns one fuel each hour. Every episode starts on gas, and the plant
+keeps the last fuel you chose until you choose the other.
+
+An hour on the second fuel takes no gas. The fuel supply's limit and a
+nomination's cap do not bind that hour, and the nomination settles it at zero
+gas. A scenario can tag a stock with that fuel, such as an oil tank or the water
+injected when firing oil. The plant draws down a tagged stock only in hours on
+that fuel. Each hour of output spends a permit hour on either fuel.
+
 ## Determinism
 
 There are no dice anywhere in the runtime. Replaying a stored episode log
@@ -83,7 +96,8 @@ randomness.
 
 - hourly energy accounting on public price and load series, within the limits of
   the battery and the generator;
-- the generator's permit hours, fuel price series, fuel supply options, and stocks;
+- the generator's permit hours, fuel price series, fuel supply options, second
+  fuel, and stocks;
 - the grid's import limit and its forecasts;
 - observation outages, announced or silent;
 - six event types (conservation appeals, absorption appeals, curtailment orders,
